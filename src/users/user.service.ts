@@ -311,10 +311,10 @@ async remove(id: number): Promise<void> {
     try {
       return await this.userRepository
         .createQueryBuilder('user')
-        .where('user.email LIKE :query', { query: `%${query}%` })
-        .orWhere('user.first_name LIKE :query', { query: `%${query}%` })
-        .orWhere('user.last_name LIKE :query', { query: `%${query}%` })
-        .orWhere("CONCAT(user.first_name, ' ', user.last_name) LIKE :query", { query: `%${query}%` })
+        .where('user.email ILIKE :query', { query: `%${query}%` })
+        .orWhere('user.first_name ILIKE :query', { query: `%${query}%` })
+        .orWhere('user.last_name ILIKE :query', { query: `%${query}%` })
+        .orWhere("CONCAT(user.first_name, ' ', user.last_name) ILIKE :query", { query: `%${query}%` })
         .select([
           'user.id',
           'user.email',

@@ -1,4 +1,4 @@
-import { IsEmail, IsString, MinLength, MaxLength, IsOptional, IsEnum } from 'class-validator';
+import { IsEmail, IsString, MinLength, MaxLength, IsOptional, IsIn } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { UserRole } from '../../users/user.entity';
 
@@ -25,9 +25,9 @@ export class RegisterDto {
   @ApiPropertyOptional({ 
     enum: UserRole, 
     example: UserRole.TRANSLATOR,
-    description: 'Role: translator, customer, admin, editor'
+    description: 'Role: translator, customer'
   })
   @IsOptional()
-  @IsEnum(UserRole)
+  @IsIn([UserRole.TRANSLATOR, UserRole.CUSTOMER])
   role?: UserRole;
 }

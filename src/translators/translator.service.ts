@@ -299,7 +299,7 @@ export class TranslatorService {
     try {
       return await this.translatorRepository
         .createQueryBuilder('translator')
-        .where('translator.language_translation_pair LIKE :pair', {
+        .where('translator.language_translation_pair ILIKE :pair', {
           pair: `%${languagePair}%`,
         })
         .leftJoinAndSelect('translator.user', 'user')

@@ -2,7 +2,7 @@ import { ValueTransformer } from 'typeorm';
 
 /**
  * Stores numbers as SQL DECIMAL but returns real JS numbers instead of the
- * strings TypeORM/mysql2 give you back by default. Keeps money math sane.
+ * strings TypeORM and the database driver give you back by default. Keeps money math sane.
  */
 export class DecimalTransformer implements ValueTransformer {
   to(data?: number | null): number | null {

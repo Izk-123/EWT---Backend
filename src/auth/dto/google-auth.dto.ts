@@ -1,4 +1,4 @@
-import { IsString, IsOptional } from 'class-validator';
+import { IsString, IsOptional, IsIn } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class GoogleAuthDto {
@@ -11,10 +11,10 @@ export class GoogleAuthDto {
 
   @ApiPropertyOptional({ 
     description: 'User role to assign',
-    enum: ['translator', 'admin', 'customer'],
+    enum: ['translator', 'customer'],
     default: 'translator'
   })
   @IsOptional()
-  @IsString()
+  @IsIn(['translator', 'customer'])
   role?: string;
 }

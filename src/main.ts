@@ -1,11 +1,13 @@
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
 import { ThrottlerExceptionFilter } from './common/filters/throttler-exception.filter';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  app.set('trust proxy', 'loopback'); // real client IPs behind Nginx
   
   // Enable CORS
   app.enableCors({
@@ -31,7 +33,7 @@ async function bootstrap() {
   // Swagger configuration
   const config = new DocumentBuilder()
     .setTitle('API Documentation')
-    .setDescription('REST API with TypeORM and MySQL')
+    .setDescription('REST API with TypeORM and PostgreSQL')
     .setVersion('1.0')
     .addTag('users')
     .addTag('auth')

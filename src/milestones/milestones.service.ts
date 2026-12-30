@@ -5,7 +5,7 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Like, FindOptionsWhere } from 'typeorm';
+import { Repository, ILike, FindOptionsWhere } from 'typeorm';
 import { Milestone } from './entities/milestone.entity';
 import { CreateMilestoneDto } from './dto/create-milestone.dto';
 import { UpdateMilestoneDto } from './dto/update-milestone.dto';
@@ -82,7 +82,7 @@ export class MilestonesService {
     }
 
     if (query.search) {
-      where.title = Like(`%${query.search}%`);
+      where.title = ILike(`%${query.search}%`);
     }
 
     const page = query.page || 1;

@@ -90,11 +90,11 @@ export class ArticleService {
       const queryBuilder = this.articleRepository
         .createQueryBuilder('article')
         .leftJoinAndSelect('article.author', 'author')
-        .where('article.title LIKE :search', { search: `%${search}%` })
-        .orWhere('article.content LIKE :search', { search: `%${search}%` })
-        .orWhere('author.firstName LIKE :search', { search: `%${search}%` })
-        .orWhere('author.lastName LIKE :search', { search: `%${search}%` })
-        .orWhere('author.email LIKE :search', { search: `%${search}%` });
+        .where('article.title ILIKE :search', { search: `%${search}%` })
+        .orWhere('article.content ILIKE :search', { search: `%${search}%` })
+        .orWhere('author.firstName ILIKE :search', { search: `%${search}%` })
+        .orWhere('author.lastName ILIKE :search', { search: `%${search}%` })
+        .orWhere('author.email ILIKE :search', { search: `%${search}%` });
 
       if (category) {
         queryBuilder.andWhere('article.category = :category', { category });

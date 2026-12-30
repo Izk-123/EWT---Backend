@@ -85,7 +85,7 @@ export class AnnouncementService {
 
     if (search) {
       queryBuilder.andWhere(
-        '(announcement.title LIKE :search OR announcement.content LIKE :search)',
+        '(announcement.title ILIKE :search OR announcement.content ILIKE :search)',
         { search: `%${search}%` }
       );
     }

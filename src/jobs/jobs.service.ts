@@ -1,6 +1,6 @@
 import { Injectable, Logger, NotFoundException, ForbiddenException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Like, FindOptionsWhere } from 'typeorm';
+import { Repository, ILike, FindOptionsWhere } from 'typeorm';
 import { Job } from './entities/job.entity';
 import { JobApplication } from './entities/job-application.entity';
 import { JobStatus } from './enums/job-status.enum';
@@ -73,7 +73,7 @@ export class JobsService {
     }
 
     if (query.search) {
-      where.title = Like(`%${query.search}%`);
+      where.title = ILike(`%${query.search}%`);
     }
 
     return this.jobRepository.find({

@@ -58,6 +58,23 @@ export class UserController {
     return UserResponseDto.fromEntities(users);
   }
 
+  @Get('search')
+  @Roles(UserRole.ADMIN, UserRole.TRANSLATOR)
+  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @ApiOperation({ summary: 'Search users by email or name (Admin or Translator)' })
+  @ApiQuery({ name: 'query', description: 'Search query' })
+  @ApiResponse({ status: 200, type: [UserResponseDto] })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden' })
+  async searchUsers(
+    @Query('query') query: string,
+    @Request() req,
+  ): Promise<UserResponseDto[]> {
+    this.logger.log(`Searching users with query: ${query}`);
+    const users = await this.userService.search(query);
+    return UserResponseDto.fromEntities(users);
+  }
+
   @Get(':id')
   @Roles(UserRole.ADMIN, UserRole.TRANSLATOR)
   @Throttle({ default: { limit: 30, ttl: 60000 } })
@@ -84,6 +101,7 @@ export class UserController {
   }
 
   @Post()
+  @Roles(UserRole.ADMIN)
   @SkipThrottle()
   @ApiOperation({ summary: 'Create a new user (Public)' })
   @ApiResponse({ status: 201, type: UserResponseDto })
@@ -253,23 +271,6 @@ export class UserController {
   ): Promise<UserResponseDto[]> {
     this.logger.log(`Fetching users by role: ${role}`);
     const users = await this.userService.findByRole(role);
-    return UserResponseDto.fromEntities(users);
-  }
-
-  @Get('search')
-  @Roles(UserRole.ADMIN, UserRole.TRANSLATOR)
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
-  @ApiOperation({ summary: 'Search users by email or name (Admin or Translator)' })
-  @ApiQuery({ name: 'query', description: 'Search query' })
-  @ApiResponse({ status: 200, type: [UserResponseDto] })
-  @ApiResponse({ status: 401, description: 'Unauthorized' })
-  @ApiResponse({ status: 403, description: 'Forbidden' })
-  async searchUsers(
-    @Query('query') query: string,
-    @Request() req,
-  ): Promise<UserResponseDto[]> {
-    this.logger.log(`Searching users with query: ${query}`);
-    const users = await this.userService.search(query);
     return UserResponseDto.fromEntities(users);
   }
 }

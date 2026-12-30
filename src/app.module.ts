@@ -32,17 +32,17 @@ import { ContactMessagesModule } from './contact-messages/contact-messages.modul
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
-        console.log('Connecting to MySQL...');
+        console.log('Connecting to PostgreSQL...');
         return {
-          type: 'mysql',
+          type: 'postgres',
           host: configService.get<string>('DB_HOST'),
           port: configService.get<number>('DB_PORT'),
           username: configService.get<string>('DB_USER'),
           password: configService.get<string>('DB_PASSWORD'),
           database: configService.get<string>('DB_DATABASE'),
           entities: [__dirname + '/**/*.entity{.ts,.js}'],
-          synchronize: configService.get<boolean>('DB_SYNCHRONIZE'),
-          logging: configService.get<boolean>('DB_LOGGING'),
+          synchronize: configService.get<string>('DB_SYNCHRONIZE') === 'true',
+          logging: configService.get<string>('DB_LOGGING') === 'true',
         } as DataSourceOptions;
       },
       dataSourceFactory: async (options) => {
@@ -52,12 +52,12 @@ import { ContactMessagesModule } from './contact-messages/contact-messages.modul
         const dataSource = new DataSource(options);
         try {
           await dataSource.initialize();
-          console.log('Connected to MySQL successfully!');
-          const mysqlOptions = options as any;
-          console.log(`Database: ${mysqlOptions.database} on ${mysqlOptions.host}:${mysqlOptions.port}`);
+          console.log('Connected to PostgreSQL successfully!');
+          const pgOptions = options as any;
+          console.log(`Database: ${pgOptions.database} on ${pgOptions.host}:${pgOptions.port}`);
           return dataSource;
         } catch (error) {
-          console.error('Failed to connect to MySQL:', error.message);
+          console.error('Failed to connect to PostgreSQL:', error.message);
           throw error;
         }
       },

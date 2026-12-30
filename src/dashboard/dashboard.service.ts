@@ -153,8 +153,8 @@ export class DashboardService {
   ): Promise<any[]> {
     const query = this.invoiceRepository
       .createQueryBuilder('invoice')
-      .select('YEAR(invoice.createdAt)', 'year')
-      .addSelect('MONTH(invoice.createdAt)', 'month')
+      .select('EXTRACT(YEAR FROM invoice.createdAt)', 'year')
+      .addSelect('EXTRACT(MONTH FROM invoice.createdAt)', 'month')
       .addSelect('SUM(invoice.totalDue)', 'revenue')
       .addSelect('COUNT(invoice.id)', 'count')
       .where('invoice.status IN (:...statuses)', {
@@ -180,9 +180,9 @@ export class DashboardService {
     }
 
     // Group and order
-    query.groupBy('YEAR(invoice.createdAt), MONTH(invoice.createdAt)');
-    query.orderBy('YEAR(invoice.createdAt)', 'DESC');
-    query.addOrderBy('MONTH(invoice.createdAt)', 'DESC');
+    query.groupBy('EXTRACT(YEAR FROM invoice.createdAt), EXTRACT(MONTH FROM invoice.createdAt)');
+    query.orderBy('EXTRACT(YEAR FROM invoice.createdAt)', 'DESC');
+    query.addOrderBy('EXTRACT(MONTH FROM invoice.createdAt)', 'DESC');
     query.limit(12);
 
     const results = await query.getRawMany();
