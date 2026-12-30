@@ -1,0 +1,728 @@
+diff --git a/nest-cli.json b/nest-cli.json
+index 2663d02..1392007 100644
+--- a/nest-cli.json
++++ b/nest-cli.json
+@@ -14,8 +14,18 @@
+         "include": "quotations/templates/**/*",
+         "outDir": "dist",
+         "watchAssets": true
++      },
++      {
++        "include": "receipts/templates/**/*",
++        "outDir": "dist",
++        "watchAssets": true
++      },
++      {
++        "include": "purchase-orders/templates/**/*",
++        "outDir": "dist",
++        "watchAssets": true
+       }
+     ],
+     "watchAssets": true
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/package-lock.json b/package-lock.json
+index 939547b..cb3a72b 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -27,10 +27,10 @@
+         "docxtemplater": "^3.69.0",
+         "google-auth-library": "^10.9.1",
+         "multer": "^2.2.0",
+-        "mysql2": "^3.22.5",
+         "passport": "^0.7.0",
+         "passport-jwt": "^4.0.1",
+         "pdfkit": "^0.19.1",
++        "pg": "^8.23.1",
+         "pizzip": "^3.2.0",
+         "reflect-metadata": "^0.2.2",
+         "rxjs": "^7.8.1",
+@@ -3586,9 +3586,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3603,9 +3600,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3620,9 +3614,6 @@
+         "loong64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3637,9 +3628,6 @@
+         "loong64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3654,9 +3642,6 @@
+         "ppc64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3671,9 +3656,6 @@
+         "riscv64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3688,9 +3670,6 @@
+         "riscv64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3705,9 +3684,6 @@
+         "s390x"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3722,9 +3698,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3739,9 +3712,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -4304,6 +4274,8 @@
+       "resolved": "https://registry.npmjs.org/aws-ssl-profiles/-/aws-ssl-profiles-1.1.2.tgz",
+       "integrity": "sha512-NZKeq9AfyQvEeNlN0zSYAaWrmBffJh3IELMZfRpJVWgrpEbtEpnjvzqBPf+mxoI287JohRDoa+/nsfqqiZmF6g==",
+       "license": "MIT",
++      "optional": true,
++      "peer": true,
+       "engines": {
+         "node": ">= 6.0.0"
+       }
+@@ -5300,6 +5272,8 @@
+       "resolved": "https://registry.npmjs.org/denque/-/denque-2.1.0.tgz",
+       "integrity": "sha512-HVQE3AAb/pxF8fQAoiqpvg9i3evqug3hoiwakOyZAwJm+6vZehbkYXZ0l4JxS+I3QxM97v5aaRNhj8v5oBhekw==",
+       "license": "Apache-2.0",
++      "optional": true,
++      "peer": true,
+       "engines": {
+         "node": ">=0.10"
+       }
+@@ -6437,6 +6411,8 @@
+       "resolved": "https://registry.npmjs.org/generate-function/-/generate-function-2.3.1.tgz",
+       "integrity": "sha512-eeB5GfMNeevm/GRYq20ShmsaGcmI81kIX2K9XQx5miC8KdHaC6Jm0qQ8ZNeGOi7wYB8OsdxKs+Y2oVuTFuVwKQ==",
+       "license": "MIT",
++      "optional": true,
++      "peer": true,
+       "dependencies": {
+         "is-property": "^1.0.2"
+       }
+@@ -7009,7 +6985,9 @@
+       "version": "1.0.2",
+       "resolved": "https://registry.npmjs.org/is-property/-/is-property-1.0.2.tgz",
+       "integrity": "sha512-Ks/IoX00TtClbGQr4TWXemAnktAQvYB7HzcCxDGqEZU6oCmb2INHuOoKxbtR+HFkmYWBKv/dOZtGRiAjDhj92g==",
+-      "license": "MIT"
++      "license": "MIT",
++      "optional": true,
++      "peer": true
+     },
+     "node_modules/is-stream": {
+       "version": "2.0.1",
+@@ -8264,7 +8242,9 @@
+       "version": "5.3.2",
+       "resolved": "https://registry.npmjs.org/long/-/long-5.3.2.tgz",
+       "integrity": "sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==",
+-      "license": "Apache-2.0"
++      "license": "Apache-2.0",
++      "optional": true,
++      "peer": true
+     },
+     "node_modules/lru-cache": {
+       "version": "5.1.1",
+@@ -8281,6 +8261,8 @@
+       "resolved": "https://registry.npmjs.org/lru.min/-/lru.min-1.1.4.tgz",
+       "integrity": "sha512-DqC6n3QQ77zdFpCMASA1a3Jlb64Hv2N2DciFGkO/4L9+q/IpIAuRlKOvCXabtRW6cQf8usbmM6BE/TOPysCdIA==",
+       "license": "MIT",
++      "optional": true,
++      "peer": true,
+       "engines": {
+         "bun": ">=1.0.0",
+         "deno": ">=1.30.0",
+@@ -8584,6 +8566,8 @@
+       "resolved": "https://registry.npmjs.org/mysql2/-/mysql2-3.22.5.tgz",
+       "integrity": "sha512-95uZ2TrPWAZdwpB3vvvDbmEMcNG8yIeNCyu6GUcr/QnWEE/wXm7+mhOCsdQfWQDTV7qYT/PDUZ4U4UPP4AsXqQ==",
+       "license": "MIT",
++      "optional": true,
++      "peer": true,
+       "dependencies": {
+         "aws-ssl-profiles": "^1.1.2",
+         "denque": "^2.1.0",
+@@ -8606,6 +8590,8 @@
+       "resolved": "https://registry.npmjs.org/named-placeholders/-/named-placeholders-1.1.6.tgz",
+       "integrity": "sha512-Tz09sEL2EEuv5fFowm419c1+a/jSMiBjI9gHxVLrVdbUkkNUUfjsVYs9pVZu5oCon/kmRh9TfLEObFtkVxmY0w==",
+       "license": "MIT",
++      "optional": true,
++      "peer": true,
+       "dependencies": {
+         "lru.min": "^1.1.0"
+       },
+@@ -9075,6 +9061,95 @@
+         "png-js": "^1.1.0"
+       }
+     },
++    "node_modules/pg": {
++      "version": "8.23.1",
++      "resolved": "https://registry.npmjs.org/pg/-/pg-8.23.1.tgz",
++      "integrity": "sha512-aL96AHANtWjPLDOLqnhx+ngp9+UK7ETEU8VJrDCGvsSSi/mGLcWYsS6Herg7lmaBJe4uwrfqsa7gTEFaSizDoQ==",
++      "license": "MIT",
++      "dependencies": {
++        "pg-connection-string": "^2.14.1",
++        "pg-pool": "^3.14.0",
++        "pg-protocol": "^1.16.1",
++        "pg-types": "2.2.0",
++        "pgpass": "1.0.5"
++      },
++      "engines": {
++        "node": ">= 16.0.0"
++      },
++      "optionalDependencies": {
++        "pg-cloudflare": "^1.4.1"
++      },
++      "peerDependencies": {
++        "pg-native": ">=3.0.1"
++      },
++      "peerDependenciesMeta": {
++        "pg-native": {
++          "optional": true
++        }
++      }
++    },
++    "node_modules/pg-cloudflare": {
++      "version": "1.4.1",
++      "resolved": "https://registry.npmjs.org/pg-cloudflare/-/pg-cloudflare-1.4.1.tgz",
++      "integrity": "sha512-6PQbsFWZcp9EmJEwy5cGQ2La+AMWpP46lgbb8X+U/XsHIUweYDNCpeuKck5RxL2MdVFi7krbbEi5nX4Zh7JhrQ==",
++      "license": "MIT",
++      "optional": true
++    },
++    "node_modules/pg-connection-string": {
++      "version": "2.14.1",
++      "resolved": "https://registry.npmjs.org/pg-connection-string/-/pg-connection-string-2.14.1.tgz",
++      "integrity": "sha512-qR3kGNPBLpCNtz0evbKA0Y/MRFXwSSdT+pTJvYp/bXTcReZbvX1kzF0IyTc1QnxqF7AZbOeBhNL8R5mYQZV/MA==",
++      "license": "MIT"
++    },
++    "node_modules/pg-int8": {
++      "version": "1.0.1",
++      "resolved": "https://registry.npmjs.org/pg-int8/-/pg-int8-1.0.1.tgz",
++      "integrity": "sha512-WCtabS6t3c8SkpDBUlb1kjOs7l66xsGdKpIPZsg4wR+B3+u9UAum2odSsF9tnvxg80h4ZxLWMy4pRjOsFIqQpw==",
++      "license": "ISC",
++      "engines": {
++        "node": ">=4.0.0"
++      }
++    },
++    "node_modules/pg-pool": {
++      "version": "3.14.0",
++      "resolved": "https://registry.npmjs.org/pg-pool/-/pg-pool-3.14.0.tgz",
++      "integrity": "sha512-gKtPkFdQPU3DksooVLi9LsjZxrsBUZIpa+7aVx+LV5pNh0KzP4Zleud2po+ConrxbuXGBJ6Hfer6hdgpIBpBaw==",
++      "license": "MIT",
++      "peerDependencies": {
++        "pg": ">=8.0"
++      }
++    },
++    "node_modules/pg-protocol": {
++      "version": "1.16.1",
++      "resolved": "https://registry.npmjs.org/pg-protocol/-/pg-protocol-1.16.1.tgz",
++      "integrity": "sha512-p9VOFMiHB/ZbJATetbg+99PxssTVSQRnyuPSQ67mN1+1KBOjZaZ83ZQzltnxPhJwSsC3nwVjJ10DVJlerbFzLg==",
++      "license": "MIT"
++    },
++    "node_modules/pg-types": {
++      "version": "2.2.0",
++      "resolved": "https://registry.npmjs.org/pg-types/-/pg-types-2.2.0.tgz",
++      "integrity": "sha512-qTAAlrEsl8s4OiEQY69wDvcMIdQN6wdz5ojQiOy6YRMuynxenON0O5oCpJI6lshc6scgAY8qvJ2On/p+CXY0GA==",
++      "license": "MIT",
++      "dependencies": {
++        "pg-int8": "1.0.1",
++        "postgres-array": "~2.0.0",
++        "postgres-bytea": "~1.0.0",
++        "postgres-date": "~1.0.4",
++        "postgres-interval": "^1.1.0"
++      },
++      "engines": {
++        "node": ">=4"
++      }
++    },
++    "node_modules/pgpass": {
++      "version": "1.0.5",
++      "resolved": "https://registry.npmjs.org/pgpass/-/pgpass-1.0.5.tgz",
++      "integrity": "sha512-FdW9r/jQZhSeohs1Z3sI1yxFQNFvMcnmfuj4WBMUTxOrAyLMaTcE1aAMBiTlbMNaXvBCQuVi0R7hd8udDSP7ug==",
++      "license": "MIT",
++      "dependencies": {
++        "split2": "^4.1.0"
++      }
++    },
+     "node_modules/picocolors": {
+       "version": "1.1.1",
+       "resolved": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+@@ -9226,6 +9301,45 @@
+         "node": ">= 0.4"
+       }
+     },
++    "node_modules/postgres-array": {
++      "version": "2.0.0",
++      "resolved": "https://registry.npmjs.org/postgres-array/-/postgres-array-2.0.0.tgz",
++      "integrity": "sha512-VpZrUqU5A69eQyW2c5CA1jtLecCsN2U/bD6VilrFDWq5+5UIEVO7nazS3TEcHf1zuPYO/sqGvUvW62g86RXZuA==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=4"
++      }
++    },
++    "node_modules/postgres-bytea": {
++      "version": "1.0.1",
++      "resolved": "https://registry.npmjs.org/postgres-bytea/-/postgres-bytea-1.0.1.tgz",
++      "integrity": "sha512-5+5HqXnsZPE65IJZSMkZtURARZelel2oXUEO8rH83VS/hxH5vv1uHquPg5wZs8yMAfdv971IU+kcPUczi7NVBQ==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=0.10.0"
++      }
++    },
++    "node_modules/postgres-date": {
++      "version": "1.0.7",
++      "resolved": "https://registry.npmjs.org/postgres-date/-/postgres-date-1.0.7.tgz",
++      "integrity": "sha512-suDmjLVQg78nMK2UZ454hAG+OAW+HQPZ6n++TNDUX+L0+uUlLywnoxJKDou51Zm+zTCjrCl0Nq6J9C5hP9vK/Q==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=0.10.0"
++      }
++    },
++    "node_modules/postgres-interval": {
++      "version": "1.2.0",
++      "resolved": "https://registry.npmjs.org/postgres-interval/-/postgres-interval-1.2.0.tgz",
++      "integrity": "sha512-9ZhXKM/rw350N1ovuWHbGxnGh/SNJ4cnxHiM0rxE4VN41wsg8P8zWn9hv/buK00RP4WvlOyr/RBDiptyxVbkZQ==",
++      "license": "MIT",
++      "dependencies": {
++        "xtend": "^4.0.0"
++      },
++      "engines": {
++        "node": ">=0.10.0"
++      }
++    },
+     "node_modules/prelude-ls": {
+       "version": "1.2.1",
+       "resolved": "https://registry.npmjs.org/prelude-ls/-/prelude-ls-1.2.1.tgz",
+@@ -9827,6 +9941,15 @@
+         "node": ">=0.10.0"
+       }
+     },
++    "node_modules/split2": {
++      "version": "4.2.0",
++      "resolved": "https://registry.npmjs.org/split2/-/split2-4.2.0.tgz",
++      "integrity": "sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg==",
++      "license": "ISC",
++      "engines": {
++        "node": ">= 10.x"
++      }
++    },
+     "node_modules/sprintf-js": {
+       "version": "1.0.3",
+       "resolved": "https://registry.npmjs.org/sprintf-js/-/sprintf-js-1.0.3.tgz",
+@@ -9839,6 +9962,8 @@
+       "resolved": "https://registry.npmjs.org/sql-escaper/-/sql-escaper-1.3.3.tgz",
+       "integrity": "sha512-BsTCV265VpTp8tm1wyIm1xqQCS+Q9NHx2Sr+WcnUrgLrQ6yiDIvHYJV5gHxsj1lMBy2zm5twLaZao8Jd+S8JJw==",
+       "license": "MIT",
++      "optional": true,
++      "peer": true,
+       "engines": {
+         "bun": ">=1.0.0",
+         "deno": ">=2.0.0",
+@@ -11566,6 +11691,15 @@
+         "node": "^14.17.0 || ^16.13.0 || >=18.0.0"
+       }
+     },
++    "node_modules/xtend": {
++      "version": "4.0.2",
++      "resolved": "https://registry.npmjs.org/xtend/-/xtend-4.0.2.tgz",
++      "integrity": "sha512-LKYU1iAXJXUgAXn9URjiu+MWhyUXHsvfp7mcuYm9dSUKK0/CjtrUwFAxD82/mCWbtLsGjFIad0wIsod4zrTAEQ==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=0.4"
++      }
++    },
+     "node_modules/y18n": {
+       "version": "5.0.8",
+       "resolved": "https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz",
+diff --git a/package.json b/package.json
+index 2c14f03..f9cac0d 100644
+--- a/package.json
++++ b/package.json
+@@ -38,10 +38,10 @@
+     "docxtemplater": "^3.69.0",
+     "google-auth-library": "^10.9.1",
+     "multer": "^2.2.0",
+-    "mysql2": "^3.22.5",
+     "passport": "^0.7.0",
+     "passport-jwt": "^4.0.1",
+     "pdfkit": "^0.19.1",
++    "pg": "^8.23.1",
+     "pizzip": "^3.2.0",
+     "reflect-metadata": "^0.2.2",
+     "rxjs": "^7.8.1",
+diff --git a/src/announcements/announcements.service.ts b/src/announcements/announcements.service.ts
+index 13145a1..12165a7 100644
+--- a/src/announcements/announcements.service.ts
++++ b/src/announcements/announcements.service.ts
+@@ -85,7 +85,7 @@ export class AnnouncementService {
+ 
+     if (search) {
+       queryBuilder.andWhere(
+-        '(announcement.title LIKE :search OR announcement.content LIKE :search)',
++        '(announcement.title ILIKE :search OR announcement.content ILIKE :search)',
+         { search: `%${search}%` }
+       );
+     }
+diff --git a/src/app.module.ts b/src/app.module.ts
+index e514bb8..0ded2f2 100644
+--- a/src/app.module.ts
++++ b/src/app.module.ts
+@@ -32,17 +32,17 @@ import { ContactMessagesModule } from './contact-messages/contact-messages.modul
+       imports: [ConfigModule],
+       inject: [ConfigService],
+       useFactory: (configService: ConfigService) => {
+-        console.log('Connecting to MySQL...');
++        console.log('Connecting to PostgreSQL...');
+         return {
+-          type: 'mysql',
++          type: 'postgres',
+           host: configService.get<string>('DB_HOST'),
+           port: configService.get<number>('DB_PORT'),
+           username: configService.get<string>('DB_USER'),
+           password: configService.get<string>('DB_PASSWORD'),
+           database: configService.get<string>('DB_DATABASE'),
+           entities: [__dirname + '/**/*.entity{.ts,.js}'],
+-          synchronize: configService.get<boolean>('DB_SYNCHRONIZE'),
+-          logging: configService.get<boolean>('DB_LOGGING'),
++          synchronize: configService.get<string>('DB_SYNCHRONIZE') === 'true',
++          logging: configService.get<string>('DB_LOGGING') === 'true',
+         } as DataSourceOptions;
+       },
+       dataSourceFactory: async (options) => {
+@@ -52,12 +52,12 @@ import { ContactMessagesModule } from './contact-messages/contact-messages.modul
+         const dataSource = new DataSource(options);
+         try {
+           await dataSource.initialize();
+-          console.log('Connected to MySQL successfully!');
+-          const mysqlOptions = options as any;
+-          console.log(`Database: ${mysqlOptions.database} on ${mysqlOptions.host}:${mysqlOptions.port}`);
++          console.log('Connected to PostgreSQL successfully!');
++          const pgOptions = options as any;
++          console.log(`Database: ${pgOptions.database} on ${pgOptions.host}:${pgOptions.port}`);
+           return dataSource;
+         } catch (error) {
+-          console.error('Failed to connect to MySQL:', error.message);
++          console.error('Failed to connect to PostgreSQL:', error.message);
+           throw error;
+         }
+       },
+diff --git a/src/articles/articles.service.ts b/src/articles/articles.service.ts
+index dd0ddff..f6a878c 100644
+--- a/src/articles/articles.service.ts
++++ b/src/articles/articles.service.ts
+@@ -90,11 +90,11 @@ export class ArticleService {
+       const queryBuilder = this.articleRepository
+         .createQueryBuilder('article')
+         .leftJoinAndSelect('article.author', 'author')
+-        .where('article.title LIKE :search', { search: `%${search}%` })
+-        .orWhere('article.content LIKE :search', { search: `%${search}%` })
+-        .orWhere('author.firstName LIKE :search', { search: `%${search}%` })
+-        .orWhere('author.lastName LIKE :search', { search: `%${search}%` })
+-        .orWhere('author.email LIKE :search', { search: `%${search}%` });
++        .where('article.title ILIKE :search', { search: `%${search}%` })
++        .orWhere('article.content ILIKE :search', { search: `%${search}%` })
++        .orWhere('author.firstName ILIKE :search', { search: `%${search}%` })
++        .orWhere('author.lastName ILIKE :search', { search: `%${search}%` })
++        .orWhere('author.email ILIKE :search', { search: `%${search}%` });
+ 
+       if (category) {
+         queryBuilder.andWhere('article.category = :category', { category });
+diff --git a/src/auth/dto/google-auth.dto.ts b/src/auth/dto/google-auth.dto.ts
+index ed927d4..fbec762 100644
+--- a/src/auth/dto/google-auth.dto.ts
++++ b/src/auth/dto/google-auth.dto.ts
+@@ -1,4 +1,4 @@
+-import { IsString, IsOptional } from 'class-validator';
++import { IsString, IsOptional, IsIn } from 'class-validator';
+ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+ 
+ export class GoogleAuthDto {
+@@ -11,10 +11,10 @@ export class GoogleAuthDto {
+ 
+   @ApiPropertyOptional({ 
+     description: 'User role to assign',
+-    enum: ['translator', 'admin', 'customer'],
++    enum: ['translator', 'customer'],
+     default: 'translator'
+   })
+   @IsOptional()
+-  @IsString()
++  @IsIn(['translator', 'customer'])
+   role?: string;
+ }
+diff --git a/src/auth/dto/register.dto.ts b/src/auth/dto/register.dto.ts
+index 71c2077..8f3fa18 100644
+--- a/src/auth/dto/register.dto.ts
++++ b/src/auth/dto/register.dto.ts
+@@ -1,4 +1,4 @@
+-import { IsEmail, IsString, MinLength, MaxLength, IsOptional, IsEnum } from 'class-validator';
++import { IsEmail, IsString, MinLength, MaxLength, IsOptional, IsIn } from 'class-validator';
+ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+ import { UserRole } from '../../users/user.entity';
+ 
+@@ -25,9 +25,9 @@ export class RegisterDto {
+   @ApiPropertyOptional({ 
+     enum: UserRole, 
+     example: UserRole.TRANSLATOR,
+-    description: 'Role: translator, customer, admin, editor'
++    description: 'Role: translator, customer'
+   })
+   @IsOptional()
+-  @IsEnum(UserRole)
++  @IsIn([UserRole.TRANSLATOR, UserRole.CUSTOMER])
+   role?: UserRole;
+ }
+diff --git a/src/dashboard/dashboard.service.ts b/src/dashboard/dashboard.service.ts
+index ce609ae..5c701f1 100644
+--- a/src/dashboard/dashboard.service.ts
++++ b/src/dashboard/dashboard.service.ts
+@@ -153,8 +153,8 @@ export class DashboardService {
+   ): Promise<any[]> {
+     const query = this.invoiceRepository
+       .createQueryBuilder('invoice')
+-      .select('YEAR(invoice.createdAt)', 'year')
+-      .addSelect('MONTH(invoice.createdAt)', 'month')
++      .select('EXTRACT(YEAR FROM invoice.createdAt)', 'year')
++      .addSelect('EXTRACT(MONTH FROM invoice.createdAt)', 'month')
+       .addSelect('SUM(invoice.totalDue)', 'revenue')
+       .addSelect('COUNT(invoice.id)', 'count')
+       .where('invoice.status IN (:...statuses)', {
+@@ -180,9 +180,9 @@ export class DashboardService {
+     }
+ 
+     // Group and order
+-    query.groupBy('YEAR(invoice.createdAt), MONTH(invoice.createdAt)');
+-    query.orderBy('YEAR(invoice.createdAt)', 'DESC');
+-    query.addOrderBy('MONTH(invoice.createdAt)', 'DESC');
++    query.groupBy('EXTRACT(YEAR FROM invoice.createdAt), EXTRACT(MONTH FROM invoice.createdAt)');
++    query.orderBy('EXTRACT(YEAR FROM invoice.createdAt)', 'DESC');
++    query.addOrderBy('EXTRACT(MONTH FROM invoice.createdAt)', 'DESC');
+     query.limit(12);
+ 
+     const results = await query.getRawMany();
+diff --git a/src/jobs/jobs.service.ts b/src/jobs/jobs.service.ts
+index 4f9d704..b64c1c6 100644
+--- a/src/jobs/jobs.service.ts
++++ b/src/jobs/jobs.service.ts
+@@ -1,6 +1,6 @@
+ import { Injectable, Logger, NotFoundException, ForbiddenException, BadRequestException } from '@nestjs/common';
+ import { InjectRepository } from '@nestjs/typeorm';
+-import { Repository, Like, FindOptionsWhere } from 'typeorm';
++import { Repository, ILike, FindOptionsWhere } from 'typeorm';
+ import { Job } from './entities/job.entity';
+ import { JobApplication } from './entities/job-application.entity';
+ import { JobStatus } from './enums/job-status.enum';
+@@ -73,7 +73,7 @@ export class JobsService {
+     }
+ 
+     if (query.search) {
+-      where.title = Like(`%${query.search}%`);
++      where.title = ILike(`%${query.search}%`);
+     }
+ 
+     return this.jobRepository.find({
+diff --git a/src/main.ts b/src/main.ts
+index 72365bc..2d20a7d 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,11 +1,13 @@
+ import { NestFactory } from '@nestjs/core';
++import { NestExpressApplication } from '@nestjs/platform-express';
+ import { AppModule } from './app.module';
+ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+ import { ValidationPipe } from '@nestjs/common';
+ import { ThrottlerExceptionFilter } from './common/filters/throttler-exception.filter';
+ 
+ async function bootstrap() {
+-  const app = await NestFactory.create(AppModule);
++  const app = await NestFactory.create<NestExpressApplication>(AppModule);
++  app.set('trust proxy', 'loopback'); // real client IPs behind Nginx
+   
+   // Enable CORS
+   app.enableCors({
+@@ -31,7 +33,7 @@ async function bootstrap() {
+   // Swagger configuration
+   const config = new DocumentBuilder()
+     .setTitle('API Documentation')
+-    .setDescription('REST API with TypeORM and MySQL')
++    .setDescription('REST API with TypeORM and PostgreSQL')
+     .setVersion('1.0')
+     .addTag('users')
+     .addTag('auth')
+diff --git a/src/milestones/milestones.service.ts b/src/milestones/milestones.service.ts
+index b971c05..fcc268d 100644
+--- a/src/milestones/milestones.service.ts
++++ b/src/milestones/milestones.service.ts
+@@ -5,7 +5,7 @@ import {
+   BadRequestException,
+ } from '@nestjs/common';
+ import { InjectRepository } from '@nestjs/typeorm';
+-import { Repository, Like, FindOptionsWhere } from 'typeorm';
++import { Repository, ILike, FindOptionsWhere } from 'typeorm';
+ import { Milestone } from './entities/milestone.entity';
+ import { CreateMilestoneDto } from './dto/create-milestone.dto';
+ import { UpdateMilestoneDto } from './dto/update-milestone.dto';
+@@ -82,7 +82,7 @@ export class MilestonesService {
+     }
+ 
+     if (query.search) {
+-      where.title = Like(`%${query.search}%`);
++      where.title = ILike(`%${query.search}%`);
+     }
+ 
+     const page = query.page || 1;
+diff --git a/src/translators/translator.service.ts b/src/translators/translator.service.ts
+index 8356af5..84262c8 100644
+--- a/src/translators/translator.service.ts
++++ b/src/translators/translator.service.ts
+@@ -299,7 +299,7 @@ export class TranslatorService {
+     try {
+       return await this.translatorRepository
+         .createQueryBuilder('translator')
+-        .where('translator.language_translation_pair LIKE :pair', {
++        .where('translator.language_translation_pair ILIKE :pair', {
+           pair: `%${languagePair}%`,
+         })
+         .leftJoinAndSelect('translator.user', 'user')
+diff --git a/src/users/user.controller.ts b/src/users/user.controller.ts
+index 95158dd..1f9d7f7 100644
+--- a/src/users/user.controller.ts
++++ b/src/users/user.controller.ts
+@@ -58,6 +58,23 @@ export class UserController {
+     return UserResponseDto.fromEntities(users);
+   }
+ 
++  @Get('search')
++  @Roles(UserRole.ADMIN, UserRole.TRANSLATOR)
++  @Throttle({ default: { limit: 20, ttl: 60000 } })
++  @ApiOperation({ summary: 'Search users by email or name (Admin or Translator)' })
++  @ApiQuery({ name: 'query', description: 'Search query' })
++  @ApiResponse({ status: 200, type: [UserResponseDto] })
++  @ApiResponse({ status: 401, description: 'Unauthorized' })
++  @ApiResponse({ status: 403, description: 'Forbidden' })
++  async searchUsers(
++    @Query('query') query: string,
++    @Request() req,
++  ): Promise<UserResponseDto[]> {
++    this.logger.log(`Searching users with query: ${query}`);
++    const users = await this.userService.search(query);
++    return UserResponseDto.fromEntities(users);
++  }
++
+   @Get(':id')
+   @Roles(UserRole.ADMIN, UserRole.TRANSLATOR)
+   @Throttle({ default: { limit: 30, ttl: 60000 } })
+@@ -84,6 +101,7 @@ export class UserController {
+   }
+ 
+   @Post()
++  @Roles(UserRole.ADMIN)
+   @SkipThrottle()
+   @ApiOperation({ summary: 'Create a new user (Public)' })
+   @ApiResponse({ status: 201, type: UserResponseDto })
+@@ -255,21 +273,4 @@ export class UserController {
+     const users = await this.userService.findByRole(role);
+     return UserResponseDto.fromEntities(users);
+   }
+-
+-  @Get('search')
+-  @Roles(UserRole.ADMIN, UserRole.TRANSLATOR)
+-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+-  @ApiOperation({ summary: 'Search users by email or name (Admin or Translator)' })
+-  @ApiQuery({ name: 'query', description: 'Search query' })
+-  @ApiResponse({ status: 200, type: [UserResponseDto] })
+-  @ApiResponse({ status: 401, description: 'Unauthorized' })
+-  @ApiResponse({ status: 403, description: 'Forbidden' })
+-  async searchUsers(
+-    @Query('query') query: string,
+-    @Request() req,
+-  ): Promise<UserResponseDto[]> {
+-    this.logger.log(`Searching users with query: ${query}`);
+-    const users = await this.userService.search(query);
+-    return UserResponseDto.fromEntities(users);
+-  }
+ }
+\ No newline at end of file
+diff --git a/src/users/user.service.ts b/src/users/user.service.ts
+index 324246b..468bdef 100644
+--- a/src/users/user.service.ts
++++ b/src/users/user.service.ts
+@@ -311,10 +311,10 @@ async remove(id: number): Promise<void> {
+     try {
+       return await this.userRepository
+         .createQueryBuilder('user')
+-        .where('user.email LIKE :query', { query: `%${query}%` })
+-        .orWhere('user.first_name LIKE :query', { query: `%${query}%` })
+-        .orWhere('user.last_name LIKE :query', { query: `%${query}%` })
+-        .orWhere("CONCAT(user.first_name, ' ', user.last_name) LIKE :query", { query: `%${query}%` })
++        .where('user.email ILIKE :query', { query: `%${query}%` })
++        .orWhere('user.first_name ILIKE :query', { query: `%${query}%` })
++        .orWhere('user.last_name ILIKE :query', { query: `%${query}%` })
++        .orWhere("CONCAT(user.first_name, ' ', user.last_name) ILIKE :query", { query: `%${query}%` })
+         .select([
+           'user.id',
+           'user.email',
